@@ -1,10 +1,13 @@
 import { createPool, Pool } from 'mysql2/promise';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const pool: Pool = createPool({
-    host: 'localhost',
-    user: 'root',
-    password: 'sua-senha', // Troque para sua senha!
-    database: 'agendamento_medico',
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'agendamento_medico',
     waitForConnections: true,
     connectionLimit: 10
 });
